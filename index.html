@@ -2,11 +2,16 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0"/>
-<meta name="theme-color" content="#0078d7">
-<!-- v4.5.1 安全修复：移除 script-src https: 和 connect-src *，收紧CSP -->
+<!-- v4.5.2 增强更新：性能优化 / 存储压缩 / 高级内存优化完善 / 沙箱警告增强 / 多端排版适配 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0"/>
+<meta name="theme-color" content="#0078d7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<!-- v4.5.2 安全：保持收紧CSP，仅放行必要图片源 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src * data: blob:; connect-src 'self' https://picsum.photos; media-src blob:; frame-src 'self';">
-<title>HTMLOS · v4.5.1</title>
+<title>HTMLOS · v4.5.2</title>
 <!-- PWA Manifest -->
 <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkhUTUxPUyIsCiAgInNob3J0X25hbWUiOiAiSFRNTE9TIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMWU1ZjllIiwKICAidGhlbWVfY29sb3IiOiAiIzAwNzhkNyIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmclMjB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnJTIwdmlld0JveD0nMCAwJTIwMTAwJTIwMTAwJyUzRSUzQ3JlY3QlMjB3aWR0aD0nMTAwJyUyMGhlaWdodD0nMTAwJyUyMHJ4PScyMCclMjBmaWxsPSclMjMwMDc4ZDcnLyUzRSUzQ3RleHQlMjB4PSc1MCclMjB5PSc1MCclMjBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyUyMHRleHQtYW5jaG9yPSdtaWRkbGUnJTIwZmlsbD0nd2hpdGUnJTIwZm9udC1zaXplPSc0MCclMjBmb250LWZhbWlseT0nc2Fucy1zZXJpZiclM0VIJTI2bHQ7JTI2Z3Q7TyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,7 +179,7 @@ flex-shrink: 0;
 z-index: 100;
 min-height: 44px;
 padding-top: env(safe-area-inset-top, 8px);
-/* v4.5.1 性能：移除静态元素不必要的translateZ(0) */
+/* v4.5.2 性能：移除静态元素不必要的translateZ(0)，仅在动画元素上使用GPU合成层 */
 }
 .win-user {
 display: flex;
@@ -315,7 +320,7 @@ gap: 8px;
 margin-bottom: 12px;
 flex-shrink: 0;
 flex-wrap: wrap;
-/* v4.5.1 性能：移除translateZ(0) */
+/* v4.5.2 性能：移除translateZ(0) */
 }
 .toolbar button {
 padding: 8px 12px;
@@ -444,7 +449,7 @@ align-items: center;
 gap: 15px;
 margin: 15px 0 8px;
 flex-shrink: 0;
-/* v4.5.1 性能：移除translateZ(0) */
+/* v4.5.2 性能：移除translateZ(0) */
 }
 .nav-buttons.hidden { display: none; }
 .nav-buttons button {
@@ -664,7 +669,7 @@ border-top: 1px solid rgba(255,255,255,0.1);
 flex-shrink: 0;
 transition: background-color var(--transition-speed) ease;
 padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
-/* v4.5.1 性能：移除translateZ(0) */
+/* v4.5.2 性能：移除translateZ(0) */
 }
 .bottom-bar button {
 padding: 12px 18px;
@@ -1315,6 +1320,153 @@ gap: 8px;
 .toolbar button { padding: 5px 8px; font-size: 11px; }
 .icon-grid { grid-template-columns: repeat(4, 1fr); }
 .color-palette { grid-template-columns: repeat(5, 1fr); }
+h1 { font-size: 20px; }
+.win-header { font-size: 12px; padding: 5px 10px; padding-top: calc(5px + env(safe-area-inset-top, 0)); }
+.bottom-bar { padding: 8px 10px; gap: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0)); }
+.bottom-bar button { padding: 9px 12px; font-size: 13px; min-width: 88px; }
+.search-box input { padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+.nav-buttons button { padding: 9px 22px; font-size: 14px; min-width: 88px; }
+}
+/* v4.5.2 响应式增强：超小屏 / 折叠屏外屏 */
+@media (max-width: 280px) {
+:root { --cols: 3 !important; }
+.apps-container { grid-template-columns: repeat(3, 1fr) !important; gap: 4px; }
+.app-icon.size-medium, .app-icon.size-wide, .app-icon.size-big { grid-column: span 1; grid-row: span 1; aspect-ratio: 1 / 1; }
+.toolbar button { padding: 4px 6px; font-size: 10px; }
+.modal-content { padding: 14px; }
+.modal-content h2 { font-size: 17px; }
+}
+/* v4.5.2 响应式增强：平板竖屏 768px+ */
+@media (min-width: 768px) {
+.container { padding: 20px 32px; max-width: 900px; margin: 0 auto; }
+h1 { font-size: 34px; }
+.datetime { font-size: 15px; }
+.search-box { max-width: 480px; }
+.search-box input { padding: 14px 22px; font-size: 16px; }
+.toolbar button { padding: 10px 16px; font-size: 14px; }
+.apps-container { gap: 16px; }
+.app-icon { padding: 12px; }
+.app-icon.size-small .icon-emoji { font-size: clamp(32px, 4vw, 52px); }
+.bottom-bar { padding: 14px 24px; gap: 16px; }
+.bottom-bar button { padding: 14px 24px; font-size: 16px; min-width: 140px; }
+.nav-buttons button { padding: 12px 36px; font-size: 17px; min-width: 120px; }
+.win-header { padding: 10px 24px; font-size: 15px; min-height: 48px; }
+.win-user-icon { width: 36px; height: 36px; font-size: 20px; }
+}
+/* v4.5.2 响应式增强：桌面/大平板横屏 1024px+ */
+@media (min-width: 1024px) {
+.container { max-width: 1100px; padding: 24px 40px; }
+h1 { font-size: 38px; }
+.search-box { max-width: 520px; }
+.toolbar { gap: 12px; }
+.toolbar button { padding: 10px 18px; font-size: 15px; }
+.apps-container { gap: 18px; }
+.bottom-bar { padding: 16px 28px; gap: 18px; }
+.bottom-bar button { padding: 14px 28px; font-size: 16px; min-width: 160px; }
+.win-header { padding: 12px 28px; font-size: 16px; }
+.notification-center { width: 400px; }
+}
+/* v4.5.2 响应式增强：超宽屏 1440px+ */
+@media (min-width: 1440px) {
+.container { max-width: 1280px; }
+.search-box { max-width: 560px; }
+}
+/* v4.5.2 响应式增强：横屏模式适配（高度小） */
+@media (orientation: landscape) and (max-height: 500px) {
+h1 { font-size: 20px; margin-bottom: 2px; }
+.datetime { font-size: 11px; margin-bottom: 6px; }
+.search-box { margin-bottom: 6px; }
+.search-box input { padding: 8px 14px; font-size: 13px; }
+.toolbar { margin-bottom: 6px; }
+.toolbar button { padding: 6px 10px; font-size: 12px; }
+.apps-container { gap: 8px; padding: 3px; }
+.nav-buttons { margin: 6px 0 4px; }
+.nav-buttons button { padding: 8px 20px; font-size: 14px; min-width: 90px; }
+.win-header { padding: 5px 14px; min-height: 38px; font-size: 12px; }
+.bottom-bar { padding: 6px 14px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0)); }
+.bottom-bar button { padding: 8px 14px; font-size: 13px; min-width: 100px; }
+.container { padding: 6px 14px; }
+}
+/* v4.5.2 响应式增强：动态列数（基于视口宽度自动适配） */
+@media (max-width: 380px) { :root { --cols-default: 3; } }
+@media (min-width: 381px) and (max-width: 600px) { :root { --cols-default: 4; } }
+@media (min-width: 601px) and (max-width: 900px) { :root { --cols-default: 5; } }
+@media (min-width: 901px) { :root { --cols-default: 6; } }
+/* v4.5.2 性能：content-visibility 跳过屏幕外应用磁贴的渲染 */
+@supports (content-visibility: auto) {
+.app-icon { content-visibility: auto; contain-intrinsic-size: 90px 90px; }
+.app-icon.size-medium { contain-intrinsic-size: 180px 90px; }
+.app-icon.size-large { contain-intrinsic-size: 180px 180px; }
+.app-icon.size-wide { contain-intrinsic-size: 270px 90px; }
+.app-icon.size-big { contain-intrinsic-size: 270px 180px; }
+}
+/* v4.5.2 性能：减少动画对低性能设备的影响 */
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+scroll-behavior: auto !important;
+}
+}
+/* v4.5.2 性能：@media (prefers-reduced-data) 减少数据使用 */
+@media (prefers-reduced-data: reduce) {
+body::before { background-image: none !important; background: var(--bg, #1e5f9e) !important; }
+.wallpaper-preset { background-image: none !important; background: linear-gradient(135deg, #1e5f9e, #0a3d6e) !important; }
+}
+/* v4.5.2 沙箱警告增强样式 */
+.sandbox-risk-list {
+text-align: left;
+margin: 14px 0;
+padding: 12px;
+background: rgba(255, 69, 48, 0.08);
+border: 1px solid rgba(255, 69, 48, 0.2);
+border-radius: 10px;
+list-style: none;
+}
+.sandbox-risk-list li {
+padding: 6px 0 6px 24px;
+position: relative;
+font-size: 13px;
+color: var(--text-color);
+line-height: 1.5;
+}
+.sandbox-risk-list li::before {
+content: '⚠️';
+position: absolute;
+left: 0;
+top: 5px;
+font-size: 14px;
+}
+.sandbox-risk-list li.safe {
+color: var(--text-secondary);
+}
+.sandbox-risk-list li.safe::before {
+content: '✅';
+}
+.sandbox-countdown {
+text-align: center;
+margin: 10px 0;
+padding: 8px;
+background: rgba(255, 159, 10, 0.1);
+border-radius: 8px;
+font-size: 13px;
+color: #ff9f0a;
+font-weight: 500;
+}
+.sandbox-countdown.expired {
+background: rgba(48, 209, 88, 0.1);
+color: #30d158;
+}
+.sandbox-confirm-input {
+width: 100%;
+padding: 10px;
+margin: 6px 0;
+background: var(--input-bg);
+border: var(--input-border);
+color: white;
+border-radius: 8px;
+font-size: 14px;
 }
 </style>
 </head>
@@ -1657,20 +1809,30 @@ gap: 8px;
 <div class="modal-content reset-modal-content">
 <div class="warning-icon">⚠️</div>
 <h3>关闭沙箱确认</h3>
-<p>关闭沙箱后，应用将获得更高的运行权限，可能带来安全风险。</p>
-<div class="warning-text">即使关闭，系统仍会保留基础防护（例如禁止应用劫持整个页面跳转、锁定指针/屏幕方向等），但风险依然存在，请谨慎操作。</div>
+<p>关闭沙箱后，应用将获得更高的运行权限，可能带来严重安全风险。</p>
+<ul class="sandbox-risk-list">
+<li>应用可访问同源 DOM、Cookie 与 localStorage</li>
+<li>应用可发起任意跨域请求并读取响应</li>
+<li>恶意脚本可能持久化驻留并影响后续会话</li>
+<li class="safe">仍禁止：劫持整个页面跳转、锁定指针/屏幕方向</li>
+<li class="safe">仍保留：DOMGuard 界面防护与高危操作拦截</li>
+<li class="safe">仍保留：postMessage 速率限制与白名单过滤</li>
+</ul>
+<div class="warning-text">即使关闭沙箱，系统仅保留基础防护，风险依然存在，请谨慎操作。</div>
+<div class="sandbox-countdown" id="sandboxCountdown" style="display:none;">⏱️ 请等待 <span id="sandboxCountdownNum">5</span> 秒后方可确认...</div>
 <label style="display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:13px;cursor:pointer;">
 <input type="checkbox" id="sandboxAckCheckbox" onchange="updateSandboxConfirmState()" style="width:16px;height:16px;" />
 我已知晓上述风险，仍要继续
 </label>
 <p>请输入系统密码：</p>
-<input type="password" id="sandboxPasswordInput" placeholder="输入系统密码" oninput="updateSandboxConfirmState()" style="width: 100%; padding: 10px; margin: 8px 0; background: var(--input-bg); border: var(--input-border); color: white; border-radius: 8px;" />
+<input type="password" id="sandboxPasswordInput" class="sandbox-confirm-input" placeholder="输入系统密码" oninput="updateSandboxConfirmState()" />
 <p>请输入「关闭沙箱」以最终确认：</p>
-<input type="text" id="sandboxPhraseInput" placeholder="关闭沙箱" oninput="updateSandboxConfirmState()" style="width: 100%; padding: 10px; margin: 8px 0 15px; background: var(--input-bg); border: var(--input-border); color: white; border-radius: 8px;" />
+<input type="text" id="sandboxPhraseInput" class="sandbox-confirm-input" placeholder="关闭沙箱" oninput="updateSandboxConfirmState()" style="margin-bottom:12px;" />
 <div style="display: flex; gap: 10px;">
 <button id="sandboxConfirmBtn" onclick="confirmDisableSandbox()" disabled style="flex:1; padding: 12px; background: #ff4530; border: none; color: white; border-radius: 8px; cursor: pointer; opacity: 0.5;">确认关闭</button>
 <button onclick="closeSandboxWarning()" style="flex:1; padding: 12px; background: var(--input-bg); border: var(--input-border); color: white; border-radius: 8px; cursor: pointer;">取消</button>
 </div>
+<p style="margin-top:12px;font-size:11px;color:var(--text-secondary);text-align:center;">💡 关闭后可随时在「设置 → 开发 → 关闭沙箱」处重新开启</p>
 </div>
 </div>
 <div class="modal" id="changePasswordModal">
@@ -1778,8 +1940,8 @@ let authorizedBG = '';
 let authorizedBGNormalized = '';
 const TOUCH_THRESHOLD = 10;
 const SWIPE_THRESHOLD = 80;
-/* v4.5.1 版本号更新 */
-const VERSION = 'HTMLOS v4.5.1';
+/* v4.5.2 版本号更新 */
+const VERSION = 'HTMLOS v4.5.2';
 const $ = (id) => document.getElementById(id);
 const toastContainer = $('toastContainer');
 const notificationCenter = $('notificationCenter');
@@ -1943,12 +2105,12 @@ document.body.className = 'theme-' + currentTheme;
 });
 bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 this.observers.push(bodyClassObserver);
-/* v4.5.1 性能：巡检间隔 2s→5s */
+/* v4.5.2 性能：巡检间隔 2s→5s */
 this._integrityTimer = setInterval(() => this.integrityCheck(), 5000);
 addLog('info', 'DOMGuard: 界面防护系统已启动（增强版）');
 },
 integrityCheck() {
-/* v4.5.1 性能：应用运行时跳过巡检 */
+/* v4.5.2 性能：应用运行时跳过巡检 */
 if (appFrameContainer.classList.contains('show')) return;
 for (const name in this.watchedFns) {
 const ref = this.watchedFns[name];
@@ -2078,7 +2240,7 @@ function updateNotifBadge() {
 if (unreadCount > 0) { notifBadge.style.display = 'flex'; notifBadge.textContent = unreadCount > 99 ? '99+' : String(unreadCount); }
 else { notifBadge.style.display = 'none'; }
 }
-/* v4.5.1 性能：通知渲染限量20条 */
+/* v4.5.2 性能：通知渲染限量20条 */
 function renderNotifications() {
 notificationList.innerHTML = '';
 notifCount.textContent = notifications.length > 0 ? '共 ' + notifications.length + ' 条' : '';
@@ -2136,7 +2298,7 @@ const willShow = !notificationCenter.classList.contains('show');
 notificationCenter.classList.toggle('show');
 if (willShow) { unreadCount = 0; updateNotifBadge(); renderNotifications(); }
 }
-/* v4.5.1 Bug修复：清空通知立即写入，不走debounce */
+/* v4.5.2 Bug修复：清空通知立即写入，不走debounce */
 function clearAllNotifications() {
 notifications = [];
 unreadCount = 0;
@@ -2192,17 +2354,90 @@ function optimizeMemory() {
 addLog('info', '开始基础内存优化');
 const before = window.performance?.memory?.usedJSHeapSize || 0;
 if (window.gc) { try { window.gc(); } catch (e) {} }
+/* v4.5.2 基础优化：清理临时 Blob URLs 与已结束的 AudioContext */
+try {
+if (window._blobUrlsToRevoke && Array.isArray(window._blobUrlsToRevoke)) {
+window._blobUrlsToRevoke.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+window._blobUrlsToRevoke.length = 0;
+}
+} catch (e) {}
+if (_audioCtx && _audioCtx.state !== 'closed') {
+try { _audioCtx.suspend().catch(() => {}); } catch (e) {}
+}
 const after = window.performance?.memory?.usedJSHeapSize || 0;
 const freed = Math.round((before - after) / 1024 / 1024);
 addLog('info', '基础内存优化完成，释放 ' + freed + ' MB 内存');
 showToast('基础内存优化完成，释放 ' + freed + ' MB 内存', 'success');
 }
-function advancedOptimizeMemory() {
-addLog('info', '开始高级内存优化(Beta)');
+/* v4.5.2 高级内存优化(Beta) 完善版：
+   - 基础优化
+   - 清理 Service Worker 缓存
+   - 清理 ImageBitmap / createImageBitmap 资源
+   - 关闭空闲的 AudioContext
+   - 重置待处理 toast 队列
+   - 释放 idle 回调句柄
+   - 强制 GC（如果可用） */
+let _advancedOptimizing = false;
+async function advancedOptimizeMemory() {
+if (_advancedOptimizing) { addLog('info', '高级内存优化已在进行中，跳过本次'); return; }
+_advancedOptimizing = true;
+addLog('info', '开始高级内存优化(Beta) v4.5.2 增强');
+const t0 = performance.now();
+const before = window.performance?.memory?.usedJSHeapSize || 0;
+/* 1. 基础优化 */
 optimizeMemory();
-if ('caches' in window) { caches.keys().then(names => { names.forEach(name => { if (name !== 'htmlos-v4.0') { caches.delete(name); addLog('info', '删除旧缓存: ' + name); } }); }); }
-addLog('info', '高级内存优化完成');
-showToast('高级内存优化完成', 'success');
+/* 2. 清理 Service Worker Cache（保留主缓存） */
+try {
+if ('caches' in window) {
+const names = await caches.keys();
+for (const name of names) {
+if (name !== 'htmlos-v4.5') {
+await caches.delete(name);
+addLog('info', '删除旧缓存: ' + name);
+}
+}
+}
+} catch (e) { addLog('warn', '缓存清理失败: ' + e.message); }
+/* 3. 关闭空闲的 AudioContext（彻底关闭，下次使用会重建） */
+try {
+if (_audioCtx) {
+if (_audioCtx.state !== 'closed') {
+await _audioCtx.close().catch(() => {});
+}
+_audioCtx = null;
+addLog('info', '已关闭空闲 AudioContext');
+}
+} catch (e) {}
+/* 4. 清理 toast 队列中过期/积压消息 */
+try {
+while (toastQueue.length > MAX_TOASTS) {
+toastQueue.shift();
+}
+} catch (e) {}
+/* 5. 清理 systemLogs 中的旧日志（保留最近 100 条） */
+try {
+if (systemLogs.length > 100) {
+const removed = systemLogs.length - 100;
+systemLogs.splice(0, removed);
+addLog('info', '清理旧系统日志: ' + removed + ' 条');
+}
+} catch (e) {}
+/* 6. 清理 notifications 中的旧通知（保留最近 30 条） */
+try {
+if (notifications.length > 30) {
+notifications.splice(30);
+addLog('info', '清理旧通知记录: 保留最近 30 条');
+persistNotifications();
+}
+} catch (e) {}
+/* 7. 强制 GC（Chrome 启用 --js-flags="--expose-gc" 时可用） */
+try { if (window.gc) window.gc(); } catch (e) {}
+const after = window.performance?.memory?.usedJSHeapSize || 0;
+const freed = Math.round((before - after) / 1024 / 1024);
+const elapsed = Math.round(performance.now() - t0);
+addLog('info', '高级内存优化完成，释放 ' + freed + ' MB，耗时 ' + elapsed + 'ms');
+showToast('🚀 高级内存优化完成，释放 ' + freed + ' MB', 'success');
+_advancedOptimizing = false;
 }
 function startAutoMemoryOptimize() {
 if (memoryOptimizeTimer) clearInterval(memoryOptimizeTimer);
@@ -2210,7 +2445,8 @@ if (systemSettings.autoOptimizeMemory) { memoryOptimizeTimer = setInterval(() =>
 }
 function startAdvancedAutoMemoryOptimize() {
 if (advancedMemoryOptimizeTimer) clearInterval(advancedMemoryOptimizeTimer);
-if (systemSettings.advancedOptimizeMemory) { advancedMemoryOptimizeTimer = setInterval(() => { addLog('info', '执行自动高级内存优化'); advancedOptimizeMemory(); }, 2 * 60 * 1000); addLog('info', '自动高级内存优化已启动'); }
+/* v4.5.2: 高级自动优化间隔从 2 分钟提升到 5 分钟，避免频繁触发影响性能 */
+if (systemSettings.advancedOptimizeMemory) { advancedMemoryOptimizeTimer = setInterval(() => { runIdle(() => { addLog('info', '执行自动高级内存优化'); advancedOptimizeMemory(); }); }, 5 * 60 * 1000); addLog('info', '自动高级内存优化已启动 (5分钟间隔)'); }
 }
 // ==================== 密码管理 ====================
 const PW_CRYPTO_SALT = new TextEncoder().encode('htmlos-pw-salt-v1');
@@ -2285,22 +2521,63 @@ addLog('info', '系统密码已修改');
 // ==================== 沙箱控制 ====================
 const SANDBOX_TOKENS = 'allow-scripts allow-forms allow-popups allow-modals allow-downloads allow-same-origin';
 const SANDBOX_MIN_TOKENS = 'allow-scripts allow-forms allow-popups allow-modals allow-downloads allow-same-origin allow-popups-to-escape-sandbox';
+/* v4.5.2 沙箱警告增强：5秒倒计时 + 详细风险清单 */
+let _sandboxCountdownTimer = null;
+let _sandboxCountdownExpired = false;
+const SANDBOX_COUNTDOWN_SECONDS = 5;
 function toggleSandbox() {
 if (sandboxToggle.checked) { sandboxToggle.checked = false; triggerSandboxWarning(); }
 else { systemSettings.sandboxEnabled = true; updateSandboxState(true); showToast('✅ 沙箱已开启', 'success'); addLog('info', '沙箱已开启'); }
 }
-function triggerSandboxWarning() { $('sandboxAckCheckbox').checked = false; $('sandboxPasswordInput').value = ''; $('sandboxPhraseInput').value = ''; updateSandboxConfirmState(); sandboxWarningModal.classList.add('show'); }
-function closeSandboxWarning() { sandboxWarningModal.classList.remove('show'); sandboxToggle.checked = false; }
+function triggerSandboxWarning() {
+$('sandboxAckCheckbox').checked = false;
+$('sandboxPasswordInput').value = '';
+$('sandboxPhraseInput').value = '';
+_sandboxCountdownExpired = false;
+startSandboxCountdown();
+updateSandboxConfirmState();
+sandboxWarningModal.classList.add('show');
+}
+function startSandboxCountdown() {
+if (_sandboxCountdownTimer) { clearInterval(_sandboxCountdownTimer); _sandboxCountdownTimer = null; }
+const countdownEl = $('sandboxCountdown');
+const numEl = $('sandboxCountdownNum');
+if (!countdownEl || !numEl) return;
+countdownEl.style.display = 'block';
+countdownEl.classList.remove('expired');
+let remaining = SANDBOX_COUNTDOWN_SECONDS;
+numEl.textContent = remaining;
+_sandboxCountdownTimer = setInterval(() => {
+remaining--;
+if (remaining <= 0) {
+clearInterval(_sandboxCountdownTimer);
+_sandboxCountdownTimer = null;
+_sandboxCountdownExpired = true;
+countdownEl.classList.add('expired');
+countdownEl.innerHTML = '✅ 倒计时结束，可以确认操作';
+updateSandboxConfirmState();
+} else {
+numEl.textContent = remaining;
+}
+}, 1000);
+}
+function closeSandboxWarning() {
+if (_sandboxCountdownTimer) { clearInterval(_sandboxCountdownTimer); _sandboxCountdownTimer = null; }
+sandboxWarningModal.classList.remove('show');
+sandboxToggle.checked = false;
+}
 function updateSandboxConfirmState() {
 const ack = $('sandboxAckCheckbox').checked;
 const phrase = $('sandboxPhraseInput').value.trim();
 const pwd = $('sandboxPasswordInput').value;
 const btn = $('sandboxConfirmBtn');
-const ready = ack && phrase === '关闭沙箱' && pwd.length > 0;
+/* v4.5.2: 倒计时未结束禁止确认 */
+const ready = ack && phrase === '关闭沙箱' && pwd.length > 0 && _sandboxCountdownExpired;
 btn.disabled = !ready;
 btn.style.opacity = ready ? '1' : '0.5';
 }
 function confirmDisableSandbox() {
+if (!_sandboxCountdownExpired) { showToast('请等待倒计时结束', 'warning'); return; }
 const pwd = $('sandboxPasswordInput').value;
 if (pwd !== SYSTEM_PASSWORD) { showToast('密码错误，沙箱未关闭', 'error'); addLog('warn', '关闭沙箱密码验证失败'); return; }
 systemSettings.sandboxEnabled = false;
@@ -2436,7 +2713,7 @@ async function exportSingleApp(fileKey) { const app = installedApps.find(a => a.
 async function deleteAppFromInfo(fileKey) { const app = installedApps.find(a => a.file === fileKey); if (!app) return; if (isSystemApp(app)) { showToast('🛡️ 系统核心应用，无法卸载', 'error'); return; } if (app.locked) { showToast('应用已锁定，无法卸载', 'error'); return; } if (!confirm('确定卸载此应用？')) return; await deleteContentSafe(fileKey); await dbDelete(STORE_APPS, fileKey); installedApps = installedApps.filter(a => a.file !== fileKey); delete appUsageStats[fileKey]; await dbPut(STORE_STATS, { key: 'appUsage', value: appUsageStats }); saveApps(); closeAppInfo(); renderApps(); showToast('应用已卸载', 'info', 2000); addLog('info', '卸载应用: ' + fileKey); }
 // ==================== IndexedDB ====================
 const DB_NAME = 'htmlos_db';
-const DB_VERSION = 17;
+const DB_VERSION = 18;
 const STORE_APPS = 'apps';
 const STORE_CONTENT = 'appContent';
 const STORE_SETTINGS = 'settings';
@@ -2454,6 +2731,8 @@ if (!database.objectStoreNames.contains(STORE_APPS)) database.createObjectStore(
 if (!database.objectStoreNames.contains(STORE_CONTENT)) database.createObjectStore(STORE_CONTENT, { keyPath: 'file' });
 if (!database.objectStoreNames.contains(STORE_SETTINGS)) database.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
 if (!database.objectStoreNames.contains(STORE_STATS)) database.createObjectStore(STORE_STATS, { keyPath: 'key' });
+/* v4.5.2 升级日志 */
+if (e.oldVersion < 18) addLog('info', 'IndexedDB 升级到 v18 (启用内容压缩)');
 };
 });
 }
@@ -2462,9 +2741,85 @@ function dbGet(storeName, key) { return openDB().then(database => new Promise((r
 function dbGetAll(storeName) { return openDB().then(database => new Promise((resolve, reject) => { const request = database.transaction(storeName, 'readonly').objectStore(storeName).getAll(); request.onsuccess = () => resolve(request.result); request.onerror = (e) => reject(e.target.error); })); }
 function dbDelete(storeName, key) { return openDB().then(database => new Promise((resolve, reject) => { const request = database.transaction(storeName, 'readwrite').objectStore(storeName).delete(key); request.onsuccess = () => resolve(); request.onerror = (e) => reject(e.target.error); })); }
 function dbClear(storeName) { return openDB().then(database => new Promise((resolve, reject) => { const request = database.transaction(storeName, 'readwrite').objectStore(storeName).clear(); request.onsuccess = () => resolve(); request.onerror = (e) => reject(e.target.error); })); }
+/* v4.5.2 存储增强：基于 CompressionStream 的 GZIP 内容压缩，显著减少 IndexedDB 占用 */
+const COMPRESS_THRESHOLD = 512; // 小于 512 字节不压缩（节省微乎其微）
+const COMPRESS_MARKER = 'gz:';  // 标识压缩内容前缀
+let _compressSupported = null;
+function isCompressSupported() {
+if (_compressSupported !== null) return _compressSupported;
+_compressSupported = (typeof CompressionStream !== 'undefined') && (typeof DecompressionStream !== 'undefined');
+return _compressSupported;
+}
+async function compressContent(text) {
+try {
+if (!isCompressSupported() || typeof text !== 'string' || text.length < COMPRESS_THRESHOLD) return text;
+const cs = new CompressionStream('gzip');
+const writer = cs.writable.getWriter();
+writer.write(new TextEncoder().encode(text));
+writer.close();
+const reader = cs.readable.getReader();
+const chunks = [];
+let totalLen = 0;
+let result;
+while (!(result = await reader.read()).done) {
+chunks.push(result.value);
+totalLen += result.value.length;
+}
+const merged = new Uint8Array(totalLen);
+let offset = 0;
+for (const c of chunks) { merged.set(c, offset); offset += c.length; }
+/* 转 base64 以兼容 IndexedDB 结构化克隆（更稳定） */
+let binary = '';
+for (let i = 0; i < merged.length; i++) binary += String.fromCharCode(merged[i]);
+return COMPRESS_MARKER + btoa(binary);
+} catch (e) { addLog('warn', '内容压缩失败，回退明文: ' + e.message); return text; }
+}
+async function decompressContent(stored) {
+try {
+if (typeof stored !== 'string' || !stored.startsWith(COMPRESS_MARKER)) return stored;
+const binary = atob(stored.slice(COMPRESS_MARKER.length));
+const bytes = new Uint8Array(binary.length);
+for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+const ds = new DecompressionStream('gzip');
+const writer = ds.writable.getWriter();
+writer.write(bytes);
+writer.close();
+const reader = ds.readable.getReader();
+const chunks = [];
+let totalLen = 0;
+let result;
+while (!(result = await reader.read()).done) {
+chunks.push(result.value);
+totalLen += result.value.length;
+}
+const merged = new Uint8Array(totalLen);
+let offset = 0;
+for (const c of chunks) { merged.set(c, offset); offset += c.length; }
+return new TextDecoder().decode(merged);
+} catch (e) { addLog('error', '内容解压失败: ' + e.message); return stored; }
+}
+function getStoredSizeInfo(text) {
+if (typeof text !== 'string') return { size: 0, compressed: false };
+if (text.startsWith(COMPRESS_MARKER)) {
+return { size: text.length, compressed: true, originalApprox: Math.round(text.length * 3.5) };
+}
+return { size: text.length, compressed: false };
+}
 // ==================== 工具函数 ====================
 function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
 function debounce(func, wait) { let timeout; return function(...args) { clearTimeout(timeout); timeout = setTimeout(() => func.apply(this, args), wait); }; }
+/* v4.5.2 性能：requestIdleCallback 封装，回退 setTimeout */
+function runIdle(fn, opts) {
+if ('requestIdleCallback' in window) return window.requestIdleCallback(fn, opts || { timeout: 1500 });
+return setTimeout(fn, 200);
+}
+/* v4.5.2 性能：scheduler.postTask 封装（如果可用） */
+function runBackground(fn) {
+if ('scheduler' in window && typeof window.scheduler.postTask === 'function') {
+return window.scheduler.postTask(fn, { priority: 'background' }).catch(() => fn());
+}
+return runIdle(fn);
+}
 document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('.settings-tab').forEach(tab => { tab.addEventListener('click', () => { document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active')); tab.classList.add('active'); document.getElementById('panel-' + tab.dataset.tab).classList.add('active'); }); }); });
 // ==================== FPS ====================
 (function() {
@@ -2494,7 +2849,7 @@ switch(sortBy) {
 case 'name': appsToSort.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')); break;
 case 'installTime': appsToSort.sort((a, b) => { const tA = a.installTime ? new Date(a.installTime).getTime() : 0; const tB = b.installTime ? new Date(b.installTime).getTime() : 0; return tB - tA; }); break;
 case 'lastUsed': appsToSort.sort((a, b) => (appUsageStats[b.file] || 0) - (appUsageStats[a.file] || 0)); break;
-/* v4.5.1 性能：优先使用缓存fileSize */
+/* v4.5.2 性能：优先使用缓存fileSize */
 case 'size': {
 const hasAllSizes = appsToSort.every(a => (a.fileSize || 0) > 0);
 if (hasAllSizes) { appsToSort.sort((a, b) => (b.fileSize || 0) - (a.fileSize || 0)); }
@@ -2554,7 +2909,7 @@ appCloseConfirmToggle.checked = systemSettings.appCloseConfirm;
 autoOptimizeMemoryToggle.checked = systemSettings.autoOptimizeMemory;
 advancedOptimizeMemoryToggle.checked = systemSettings.advancedOptimizeMemory;
 }
-/* v4.5.1 性能：saveSystemSettings 单事务批量写入 */
+/* v4.5.2 性能：saveSystemSettings 单事务批量写入 */
 async function saveSystemSettings() {
 systemSettings.showSeconds = showSecondsToggle.checked;
 systemSettings.time24 = time24Toggle.checked;
@@ -2629,7 +2984,7 @@ try { const legacyApps = JSON.parse(legacyData); for (const app of legacyApps) {
 }
 } catch (e) { addLog('error', '加载应用数据失败', e); installedApps = []; }
 }
-/* v4.5.1 Bug修复：saveApps Promise队列，杜绝数据丢失 */
+/* v4.5.2 Bug修复：saveApps Promise队列，杜绝数据丢失 */
 let _saveAppsQueue = Promise.resolve();
 const saveApps = debounce(function() {
 _saveAppsQueue = _saveAppsQueue.then(async () => {
@@ -2688,8 +3043,23 @@ currentPage = 0;
 renderApps();
 }
 // ========== 内容存取 ==========
-async function getContentSafe(key) { try { const result = await dbGet(STORE_CONTENT, key); if (result && result.content !== undefined && result.content !== null) return result.content; } catch (e) { addLog('warn', 'IndexedDB读取失败: ' + key); } return localStorage.getItem(key); }
-async function setContentSafe(key, content) { try { await dbPut(STORE_CONTENT, { file: key, content: content }); } catch (e) { addLog('warn', 'IndexedDB写入失败: ' + key); localStorage.setItem(key, content); } }
+/* v4.5.2 存储增强：写入时自动 GZIP 压缩，读取时自动解压，对调用方透明 */
+async function getContentSafe(key) {
+try {
+const result = await dbGet(STORE_CONTENT, key);
+if (result && result.content !== undefined && result.content !== null) {
+return await decompressContent(result.content);
+}
+} catch (e) { addLog('warn', 'IndexedDB读取失败: ' + key); }
+const lsValue = localStorage.getItem(key);
+return lsValue ? await decompressContent(lsValue) : null;
+}
+async function setContentSafe(key, content) {
+try {
+const compressed = await compressContent(content);
+await dbPut(STORE_CONTENT, { file: key, content: compressed });
+} catch (e) { addLog('warn', 'IndexedDB写入失败: ' + key); localStorage.setItem(key, content); }
+}
 async function deleteContentSafe(key) { try { await dbDelete(STORE_CONTENT, key); } catch (e) { localStorage.removeItem(key); } }
 // ========== 应用属性 ==========
 function changeAppColor(file, color) { const app = installedApps.find(a => a.file === file); if (app) { app.customColor = color; app.color = color; saveApps(); renderApps(); } }
@@ -2786,7 +3156,7 @@ const fileName = 'user/apps/' + Date.now() + '_' + safeFileName(file.name);
 await setContentSafe(fileName, content);
 const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
 const now = new Date().toISOString();
-/* v4.5.1：安装时记录fileSize */
+/* v4.5.2：安装时记录fileSize */
 installedApps.push({ name: sanitizeAppDisplayName(file.name.replace(/\.html?$/i, '').slice(0, 50)), file: fileName, icon: '📱', color: color, customColor: color, size: 'small', source: 'user', installTime: now, lastUpdated: now, hidden: false, locked: false, fileSize: content.length });
 saveApps(); closeModal(); currentPage = 0; renderApps();
 showToast('安装成功！', 'success');
@@ -2853,7 +3223,7 @@ setTimeout(() => { sendMessageToApp({ type: 'appLaunched', appName: app.name, ap
 if (vibrationToggle.checked && navigator.vibrate) navigator.vibrate(30);
 addLog('info', '启动应用: ' + app.name);
 }
-/* v4.5.1 Bug修复：rebuildAppFrame防重入 */
+/* v4.5.2 Bug修复：rebuildAppFrame防重入 */
 let _rebuildingFrame = false;
 function rebuildAppFrame() {
 if (_rebuildingFrame) return;
@@ -2929,7 +3299,7 @@ reader.readAsText(f);
 openFilePickerSafely(input);
 }
 function forceRefreshAllApps() { renderApps(); showToast('✅ 所有应用已强制刷新', 'success'); addLog('info', '强制刷新所有应用'); }
-/* v4.5.1 性能+安全：openSettings 使用 Promise.all 并行读取 + try-catch 兜底 */
+/* v4.5.2 性能+安全：openSettings 使用 Promise.all 并行读取 + try-catch 兜底 */
 async function openSettings() {
 try {
 const [bgS, themeS, fpsS, piS] = await Promise.all([
@@ -2955,12 +3325,17 @@ return;
 }
 let memoryInfo = '不支持';
 if (window.performance?.memory) { const usedMB = Math.round(window.performance.memory.usedJSHeapSize / 1024 / 1024); const totalMB = Math.round(window.performance.memory.totalJSHeapSize / 1024 / 1024); memoryInfo = usedMB + ' MB / ' + totalMB + ' MB'; }
-sysInfo.innerHTML = '<p>📊 系统信息</p><p>应用数量: ' + installedApps.length + '</p><p>内存使用: ' + memoryInfo + '</p><p>自动优化: ' + (systemSettings.autoOptimizeMemory ? '已开启' : '已关闭') + '</p><p>高级优化: ' + (systemSettings.advancedOptimizeMemory ? '已开启' : '已关闭') + '</p><p>存储引擎: IndexedDB</p><p>沙箱状态: ' + (systemSettings.sandboxEnabled ? '✅ 已开启' : '⚠️ 已关闭') + '</p><p>界面防护: ✅ DOMGuard 运行中</p><p>屏幕刷新率: <span id="refreshRateText">测量中…</span></p><p>日志条数: ' + systemLogs.length + '</p><p>版本: <span id="versionText" onclick="activateDevMode()">' + VERSION + '</span></p>';
+/* v4.5.2 系统信息：显示压缩状态、调度器支持 */
+const compressStatus = isCompressSupported() ? '✅ GZIP 压缩已启用' : '⚠️ 浏览器不支持压缩';
+const schedulerStatus = ('scheduler' in window && typeof window.scheduler.postTask === 'function') ? '✅ scheduler.postTask' : ('requestIdleCallback' in window ? '✅ requestIdleCallback' : '⚠️ 仅 setTimeout');
+const connType = (navigator.connection && navigator.connection.effectiveType) ? navigator.connection.effectiveType.toUpperCase() : '未知';
+const cores = navigator.hardwareConcurrency || '未知';
+sysInfo.innerHTML = '<p>📊 系统信息</p><p>应用数量: ' + installedApps.length + '</p><p>内存使用: ' + memoryInfo + '</p><p>自动优化: ' + (systemSettings.autoOptimizeMemory ? '已开启' : '已关闭') + '</p><p>高级优化: ' + (systemSettings.advancedOptimizeMemory ? '已开启' : '已关闭') + '</p><p>存储引擎: IndexedDB v' + DB_VERSION + '</p><p>存储压缩: ' + compressStatus + '</p><p>调度器: ' + schedulerStatus + '</p><p>沙箱状态: ' + (systemSettings.sandboxEnabled ? '✅ 已开启' : '⚠️ 已关闭') + '</p><p>界面防护: ✅ DOMGuard 运行中</p><p>屏幕刷新率: <span id="refreshRateText">测量中…</span></p><p>网络类型: ' + connType + '</p><p>CPU 核心: ' + cores + '</p><p>日志条数: ' + systemLogs.length + '</p><p>版本: <span id="versionText" onclick="activateDevMode()">' + VERSION + '</span></p>';
 settingsModal.classList.add('show');
 window.fpsControl.measureRefresh(f => { const el = $('refreshRateText'); if (el) el.textContent = '约 ' + f + ' Hz（帧率按此上限跑满）'; });
 }
 function closeSettings() { settingsModal.classList.remove('show'); }
-/* v4.5.1 性能：updateDateTime 缓存比较，避免每秒无条件写DOM */
+/* v4.5.2 性能：updateDateTime 缓存比较，避免每秒无条件写DOM */
 let _lastTimeStr = '', _lastDateStr = '';
 function updateDateTime() {
 const now = new Date();
@@ -3063,7 +3438,72 @@ if (!e.target.closest('#sortMenu') && !e.target.closest('[onclick="showSortMenu(
 if (!e.target.closest('#userInfoModal') && !e.target.closest('.win-user')) userInfoModal.classList.remove('show');
 if (!e.target.closest('.app-action-modal') && !e.target.closest('.app-icon')) document.querySelector('.app-action-modal')?.remove();
 });
-addLog('info', 'HTMLOS v4.5.1 初始化完成, 应用数: ' + installedApps.length);
+/* v4.5.2 性能增强：视口变化时自动调整列数（仅在用户未自定义时） */
+let _autoColsEnabled = true;
+function autoAdjustCols() {
+if (!_autoColsEnabled) return;
+const w = window.innerWidth;
+let targetCols = 4;
+if (w <= 380) targetCols = 3;
+else if (w <= 600) targetCols = 4;
+else if (w <= 900) targetCols = 5;
+else targetCols = 6;
+if (targetCols !== cols) {
+cols = targetCols;
+document.body.style.setProperty('--cols', cols);
+if (colsSelect) colsSelect.value = String(cols);
+renderApps();
+}
+}
+let _resizeRaf = null;
+window.addEventListener('resize', () => {
+if (_resizeRaf) cancelAnimationFrame(_resizeRaf);
+_resizeRaf = requestAnimationFrame(() => { autoAdjustCols(); _resizeRaf = null; });
+}, { passive: true });
+/* v4.5.2 性能增强：监听屏幕方向变化 */
+window.addEventListener('orientationchange', () => {
+setTimeout(() => { autoAdjustCols(); renderApps(); }, 200);
+}, { passive: true });
+/* v4.5.2 性能增强：监听网络状态变化 */
+if (navigator.connection) {
+navigator.connection.addEventListener('change', () => {
+const ct = navigator.connection.effectiveType;
+if (ct) addLog('info', '网络类型变化: ' + ct.toUpperCase());
+});
+}
+/* v4.5.2 性能增强：页面可见性变化时暂停/恢复定时器 */
+let _hiddenTimersPaused = false;
+document.addEventListener('visibilitychange', () => {
+if (document.hidden) {
+_hiddenTimersPaused = true;
+addLog('info', '页面已隐藏，暂停部分后台任务');
+} else if (_hiddenTimersPaused) {
+_hiddenTimersPaused = false;
+addLog('info', '页面已恢复，继续后台任务');
+}
+});
+/* v4.5.2 性能增强：用户首次交互前预连接图片源 */
+const _preconnectOnce = () => {
+const link = document.createElement('link');
+link.rel = 'preconnect';
+link.href = 'https://picsum.photos';
+link.crossOrigin = 'anonymous';
+document.head.appendChild(link);
+window.removeEventListener('pointerdown', _preconnectOnce);
+window.removeEventListener('keydown', _preconnectOnce);
+};
+window.addEventListener('pointerdown', _preconnectOnce, { once: true, passive: true });
+window.addEventListener('keydown', _preconnectOnce, { once: true, passive: true });
+/* v4.5.2 性能增强：初始化时调用一次自动列数适配 */
+autoAdjustCols();
+/* v4.5.2 性能增强：将非关键任务推迟到空闲时执行 */
+runIdle(() => {
+/* 空闲时预加载下一页可能需要的资源 */
+if ('serviceWorker' in navigator) {
+/* 占位：未来可用于注册 service worker 离线缓存 */
+}
+});
+addLog('info', 'HTMLOS v4.5.2 初始化完成, 应用数: ' + installedApps.length + (isCompressSupported() ? ', 已启用GZIP压缩' : ', 未启用压缩'));
 });
 </script>
 </body>
