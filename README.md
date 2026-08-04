@@ -189,7 +189,7 @@ python -m http.server 8080
 
 ```
 HtmlOS/
-├── index.html              # 单文件完整系统（v4.5.0）
+├── index.html              # 单文件完整系统（v4.5.0 · 5000+ 行代码）
 ├── README.md               # 项目说明
 └── .github/                # GitHub 配置
 ```
